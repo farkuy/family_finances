@@ -19,11 +19,4 @@ export class User {
 
         return new User(0, name.trim(), email);
     }
-
-    getId(): number { return this.id; }
-
-    getName(): string { return this.name; }
-
-    getEmail(): string { return this.email; }
-
 }

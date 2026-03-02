@@ -1,4 +1,4 @@
-import type { User } from "../../entities/index.js";
+import { User } from "../../entities/index.js";
 import type { CreateUserDto, UpdateUserDto, UserIdDto } from "../../repositories/UserRepository/dto/index.ts";
 import type { UserRepository } from "../../repositories/UserRepository/UserRepository.ts";
 
@@ -7,15 +7,17 @@ export class UserService {
         readonly userRepository: UserRepository
     ) { }
 
-    async create(user: CreateUserDto): Promise<User | undefined> {
-        return await this.userRepository.create(user)
+    async create(user: CreateUserDto): Promise<User> {
+        const newUser = User.validate(user.email, user.name);
+        return await this.userRepository.create(newUser)
     }
 
-    async update(id: UserIdDto, user: UpdateUserDto): Promise<User | undefined> {
-        return await this.userRepository.update(id, user)
+    async update(id: UserIdDto, user: UpdateUserDto): Promise<User> {
+        const newUser = User.validate(user.email, user.name);
+        return await this.userRepository.update(id, newUser)
     }
 
-    async delete(id: UserIdDto) {
+    async delete(id: UserIdDto): Promise<void> {
         await this.userRepository.delete(id)
     }
 }
