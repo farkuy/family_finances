@@ -4,11 +4,9 @@ import type { UserService } from "../../../core/services/UserService/UserService
 type UserRequest = {
     Body: { email: string; name: string }
 };
-
 type UserPrarams = {
     Params: { id: string }
 }
-
 
 export class HttpUserControler {
     constructor(private userService: UserService) { }
