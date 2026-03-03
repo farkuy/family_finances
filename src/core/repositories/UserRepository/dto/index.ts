@@ -1,3 +1,11 @@
-export type { CreateUserDto } from './CreateUserDto.ts'
-export type { UpdateUserDto } from './UpdateUserDto.ts'
-export type { UserIdDto } from './UserIdDto.ts'
+export interface CreateUserDto {
+    email: string,
+    name: string,
+}
+
+export interface UpdateUserDto {
+    email: string,
+    name: string,
+}
+
+export type UserIdDto = number;

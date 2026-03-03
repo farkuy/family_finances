@@ -10,13 +10,10 @@ export class PgUserRepository implements UserRepository {
 
     async create(dto: CreateUserDto): Promise<User> {
         try {
-            const res = await this.pg.query<User>(
+            const res = await this.pg.query(
                 'INSERT INTO users (email, name) VALUES ($1, $2) RETURNING *',
                 [dto.email, dto.name]
             )
-            if (!res.rows[0]) {
-                throw new NotFoundError(`Failed create user with email ${dto.email} and name ${dto.name}`);
-            }
 
             return res.rows[0]
         } catch (error: unknown) {
@@ -40,10 +37,6 @@ export class PgUserRepository implements UserRepository {
                 [user.email, user.name, id]
             );
 
-            if (!res.rows[0]) {
-                throw new NotFoundError(`User with id ${id} not found`);
-            }
-
             return res.rows[0];
         } catch (error) {
             throw error
@@ -51,14 +44,31 @@ export class PgUserRepository implements UserRepository {
 
     }
 
-    async delete(id: UserIdDto) {
-        const res = await this.pg.query(
-            'DELETE FROM users WHERE id = $1',
-            [id]
-        );
+    async findById(id: UserIdDto) {
+        try {
+            const res = await this.pg.query(
+                'SELECT FROM users WHERE id = $1',
+                [id]
+            );
 
-        if (res.rowCount === 0) {
-            throw new Error(`User with id ${id} not found`);
+            return res.rows[0]
+        } catch (error) {
+            throw error
+        }
+    }
+
+    async delete(id: UserIdDto) {
+        try {
+            const res = await this.pg.query(
+                'DELETE FROM users WHERE id = $1',
+                [id]
+            );
+
+            if (res.rowCount === 0) {
+                throw new NotFoundError(`User with id ${id} not found`);
+            }
+        } catch (error) {
+            throw error
         }
     }
 }
