@@ -35,7 +35,7 @@ export class HttpIncomeController {
         const { id } = request.params
         const user = await this.incomeService.findById(id)
 
-        reply.code(201).send({
+        reply.code(200).send({
             status: 'success',
             data: user,
             error: null
@@ -46,7 +46,7 @@ export class HttpIncomeController {
         const { id } = request.params
         const user = await this.incomeService.findByUserId(id)
 
-        reply.code(201).send({
+        reply.code(200).send({
             status: 'success',
             data: user,
             error: null
@@ -57,7 +57,7 @@ export class HttpIncomeController {
         const { id } = request.params
         await this.incomeService.delete(id)
 
-        reply.code(201).send({
+        reply.code(204).send({
             status: 'success',
             data: undefined,
             error: null

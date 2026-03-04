@@ -18,9 +18,8 @@ export class Income extends CurrencyConverter {
         readonly quantity: number,
         readonly currency: Currency,
         readonly period: Period,
-        readonly target: Owner[],
         readonly flow_direction: FlowDirection,
-
+        readonly created_at: string,
     ) {
         super();
         this.converter = new CurrencyConverter();

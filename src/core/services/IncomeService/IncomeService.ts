@@ -20,7 +20,12 @@ export class IncomeService {
     }
 
     async findById(id: IncomeId): Promise<Income> {
-        return await this.incomeRepository.findById(id);
+        const income = await this.incomeRepository.findById(id);
+        if (!income) {
+            throw new NotFoundError(`Not Found income with id ${id}`);
+        }
+
+        return income;
     }
 
     async findByUserId(userId: number): Promise<Income[]> {

@@ -27,14 +27,10 @@ export class PgIncomeRepository implements IncomeRepository {
 
     async findById(id: IncomeId): Promise<Income> {
         try {
-            const res = await this.pg.query<Income>(
+            const res = await this.pg.query(
                 'SELECT * FROM income WHERE id = $1',
                 [id]
             );
-
-            if (!res.rows[0]) {
-                throw new NotFoundError(`Not Found income with id ${id}`);
-            }
 
             return res.rows[0];
         } catch (error: unknown) {
