@@ -16,7 +16,5 @@ export class User {
         if (!emailRegex.test(email)) {
             throw new Error("Invalid email format");
         }
-
-        return new User(0, name.trim(), email);
     }
 }

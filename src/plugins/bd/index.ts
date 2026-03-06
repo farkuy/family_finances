@@ -33,11 +33,21 @@ export const initBD = async (fastify: FastifyInstance) => {
             CREATE TABLE IF NOT EXISTS income (
                 id SERIAL PRIMARY KEY,
                 user_id INTEGER NOT NULL,
+                wallet_id INTEGER NOT NULL, 
                 quantity DECIMAL(10,2) NOT NULL,
                 currency VARCHAR(5) NOT NULL CHECK (currency IN ('RUB', 'USD', 'EUR')),
                 period VARCHAR(20) NOT NULL CHECK (period IN ('monthly', 'multi-month', 'yearly', 'one-time')),
                 flow_direction VARCHAR(20) NOT NULL CHECK (flow_direction IN ('income', 'assets', 'debts')),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )`
+        );
+
+        await fastify.pg.query(`
+            CREATE TABLE IF NOT EXISTS wallet (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                quantity DECIMAL(10,2) NOT NULL,
+                currency VARCHAR(5) NOT NULL CHECK (currency IN ('RUB', 'USD', 'EUR'))
             )`
         );
 

@@ -31,10 +31,9 @@ export class PgUserRepository implements UserRepository {
 
     async update(id: UserIdDto, dto: UpdateUserDto): Promise<User> {
         try {
-            const user = User.validate(dto.email, dto.name);
             const res = await this.pg.query(
                 'UPDATE users SET email = $1, name = $2 WHERE id = $3 RETURNING *',
-                [user.email, user.name, id]
+                [dto.email, dto.name, id]
             );
 
             return res.rows[0];
